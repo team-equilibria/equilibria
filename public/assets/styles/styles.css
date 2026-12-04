@@ -3,9 +3,12 @@
 }
 html{
     scroll-behavior: smooth;
+    scroll-padding-top: 110px;
 }
 body{
     margin: 0;
+    overflow-x: hidden;
+    padding-top: 96px;
     font-family: "Inter", Arial, sans-serif;
     color: #0d1429;
     background-color: #ffffff;
@@ -69,10 +72,13 @@ a{
     background: #f5faff;
 }
 .header{
-    position: sticky;
+    position: fixed;
     top: 0;
+    left: 0;
+    width: 100%;
     z-index: 50;
     background: rgba(255,255,255,0.92);
+    box-shadow: 0 2px 12px rgba(13, 20, 41, 0.06);
 }
 
 
@@ -110,7 +116,7 @@ a{
 .nav-lista {
     display: flex;
     gap: 60px;
-    margin-left: 232px;
+    margin-left: 120px;
     margin-right: auto;
 }
 
@@ -129,6 +135,11 @@ a{
 .nav-lista .nav-link-activo {
     color: #335cf2;
     font-weight: 700;
+}
+
+.nav-botones {
+    display: flex;
+    gap: 12px;
 }
 
 .btn-nav {
@@ -213,11 +224,81 @@ a{
 }
 
 
+.servicios,
 .beneficios,
 .historias {
     max-width: 1248px;
     margin: 0 auto;
     padding: 0 24px;
+}
+
+.servicios {
+    margin-top: 67px;
+    text-align: center;
+}
+
+.servicios .titulo-seccion {
+    margin-top: 10px;
+}
+
+.servicios-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 32px;
+    margin-top: 22px;
+    text-align: left;
+}
+
+.servicio {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+    min-height: 170px;
+    padding: 20px 18px;
+    background-color: #ffffff;
+    border: 1px solid #e0e8f5;
+    border-radius: 14px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.04);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.servicio:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(13, 20, 41, 0.06);
+}
+
+.servicio-icono {
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.fondo-lila {
+    background-color: #eeecfc;
+}
+
+.fondo-azul {
+    background-color: #dde1fa;
+}
+
+.fondo-amarillo {
+    background-color: #fff8d1;
+}
+
+.fondo-verde {
+    background-color: #e3ffec;
+}
+
+.fondo-rosa {
+    background-color: #ffe9e9;
+}
+
+.servicio .tarjeta-desc {
+    margin-top: 0;
 }
 
 .beneficios {
@@ -420,4 +501,408 @@ a{
     text-align: center;
     font-size: 14px;
     color: #dbe3f2;
+}
+
+.contacto {
+    width: 440px;
+    max-width: calc(100% - 32px);
+    padding: 32px;
+    border: none;
+    border-radius: 14px;
+    box-shadow: 0 12px 40px rgba(13, 20, 41, 0.2);
+    color: #0d1429;
+}
+
+.contacto::backdrop {
+    background-color: rgba(8, 18, 36, 0.5);
+}
+
+.contacto-cerrar {
+    position: absolute;
+    top: 12px;
+    right: 14px;
+    border: none;
+    background: none;
+    font-size: 26px;
+    line-height: 1;
+    color: #576680;
+    cursor: pointer;
+}
+
+.contacto-cerrar:hover {
+    color: #335cf2;
+}
+
+.contacto-titulo {
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.contacto-desc {
+    margin-top: 8px;
+    font-size: 14px;
+    color: #576680;
+}
+
+.contacto-form {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.contacto-form[hidden] {
+    display: none;
+}
+
+.contacto-label {
+    margin-top: 12px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.contacto-input {
+    margin-top: 6px;
+    padding: 10px 12px;
+    border: 1px solid #e0e8f5;
+    border-radius: 10px;
+    font-family: inherit;
+    font-size: 14px;
+    color: #0d1429;
+}
+
+.contacto-input:focus {
+    outline: none;
+    border-color: #335cf2;
+    box-shadow: 0 0 0 3px rgba(51, 92, 242, 0.15);
+}
+
+.contacto-input.input-error {
+    border-color: #e5484d;
+}
+
+.contacto-textarea {
+    resize: vertical;
+}
+
+.contacto-error {
+    min-height: 16px;
+    margin-top: 4px;
+    font-size: 12px;
+    color: #e5484d;
+}
+
+.contacto-enviar {
+    margin-top: 16px;
+    width: 100%;
+}
+
+.contacto-exito {
+    margin-top: 20px;
+    padding: 14px;
+    border-radius: 10px;
+    background-color: #e3ffec;
+    font-size: 14px;
+    color: #0d1429;
+}
+
+/* Botón hamburguesa: escondido en escritorio */
+.menu-boton {
+    display: none;
+}
+
+/* ---------- Tablet (hasta 1199px) ---------- */
+@media (max-width: 1199px) {
+    .header-inner {
+        padding: 0 32px;
+    }
+
+    .nav-lista {
+        gap: 32px;
+        margin-left: auto;
+        margin-right: 32px;
+    }
+
+    .nav-lista a {
+        font-size: 17px;
+    }
+
+    .btn-nav {
+        width: 130px;
+        font-size: 17px;
+    }
+
+    .hero {
+        padding: 48px 40px 0;
+        min-height: 340px;
+    }
+
+    .hero-texto {
+        max-width: 55%;
+    }
+
+    .hero-titulo {
+        font-size: 40px;
+    }
+
+    .hero-desc {
+        max-width: 380px;
+    }
+
+    .hero-arte {
+        width: 45%;
+        height: 340px;
+    }
+
+    .hero-logo {
+        left: 20%;
+        top: 20px;
+        width: 60%;
+    }
+
+    .servicios,
+    .beneficios,
+    .historias {
+        padding: 0 40px;
+    }
+
+    .servicios-grid,
+    .beneficios-grid,
+    .historias-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+    }
+
+    .footer-inner {
+        padding: 16px 40px;
+    }
+}
+
+/* ---------- Menú hamburguesa (hasta 1023px) ---------- */
+@media (max-width: 1023px) {
+    .header-inner {
+        position: relative;
+    }
+
+    .menu-boton {
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        gap: 5px;
+        width: 44px;
+        height: 44px;
+        border: none;
+        background: none;
+        cursor: pointer;
+    }
+
+    .menu-linea {
+        display: block;
+        width: 24px;
+        height: 2px;
+        border-radius: 2px;
+        background-color: #0d1429;
+        transition: transform 0.2s, opacity 0.2s;
+    }
+
+    /* La hamburguesa se convierte en X cuando el menú está abierto */
+    .menu-boton[aria-expanded="true"] .menu-linea:nth-child(1) {
+        transform: translateY(7px) rotate(45deg);
+    }
+
+    .menu-boton[aria-expanded="true"] .menu-linea:nth-child(2) {
+        opacity: 0;
+    }
+
+    .menu-boton[aria-expanded="true"] .menu-linea:nth-child(3) {
+        transform: translateY(-7px) rotate(-45deg);
+    }
+
+    .nav {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        flex-direction: column;
+        align-items: stretch;
+        padding: 8px 32px 24px;
+        background-color: #ffffff;
+        box-shadow: 0 10px 20px rgba(13, 20, 41, 0.08);
+        /* Si la pantalla es baja (celular echado), el menú tiene su propio scroll */
+        max-height: calc(100vh - 96px);
+        overflow-y: auto;
+    }
+
+    .nav.nav-abierto {
+        display: flex;
+    }
+
+    .nav-lista {
+        flex-direction: column;
+        gap: 0;
+        margin: 0;
+    }
+
+    .nav-lista a {
+        display: block;
+        padding: 12px 0;
+        font-size: 18px;
+        border-bottom: 1px solid #e0e8f5;
+    }
+
+    .nav-botones {
+        flex-direction: column;
+        gap: 10px;
+        margin-top: 16px;
+    }
+
+    .btn-nav {
+        width: 100%;
+        font-size: 16px;
+    }
+}
+
+/* ---------- Móvil (hasta 767px) ---------- */
+@media (max-width: 767px) {
+    html {
+        scroll-padding-top: 86px;
+    }
+
+    body {
+        padding-top: 72px;
+    }
+
+    .header-inner {
+        height: 72px;
+        padding: 0 20px;
+    }
+
+    .logo-icono {
+        width: 44px;
+    }
+
+    .logo-texto {
+        width: 118px;
+        margin-left: -9px;
+        margin-top: 6px;
+    }
+
+    .nav {
+        padding: 8px 20px 20px;
+        max-height: calc(100vh - 72px);
+    }
+
+    .hero {
+        display: flex;
+        flex-direction: column;
+        min-height: 0;
+        padding: 32px 20px 0;
+    }
+
+    .hero-texto {
+        max-width: 100%;
+    }
+
+    .hero-titulo {
+        font-size: 32px;
+    }
+
+    .hero-desc {
+        max-width: 100%;
+        font-size: 15px;
+    }
+
+    .hero-arte {
+        position: relative;
+        width: 100%;
+        height: 240px;
+        margin-top: 24px;
+    }
+
+    .hero-logo {
+        left: 50%;
+        top: 10px;
+        width: 220px;
+        transform: translateX(-50%);
+    }
+
+    .hero-botones {
+        flex-direction: column;
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .hero-botones .btn-primario,
+    .hero-botones .btn-secundario {
+        width: 100%;
+    }
+
+    .servicios,
+    .beneficios,
+    .historias {
+        padding: 0 20px;
+    }
+
+    .servicios,
+    .beneficios {
+        margin-top: 48px;
+    }
+
+    .titulo-seccion,
+    .titulo-seccion-izq {
+        font-size: 22px;
+    }
+
+    .servicios-grid,
+    .beneficios-grid,
+    .historias-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
+    /* En móvil las tarjetas de servicios van en horizontal, como Beneficios */
+    .servicio {
+        display: grid;
+        grid-template-columns: 44px 1fr;
+        column-gap: 12px;
+        row-gap: 6px;
+        align-items: center;
+        min-height: 0;
+        padding: 16px 14px;
+    }
+
+    .servicio-icono {
+        grid-row: 1 / span 2;
+    }
+
+    .historias {
+        margin-top: 40px;
+        margin-bottom: 40px;
+    }
+
+    .footer-inner {
+        flex-direction: column;
+        gap: 20px;
+        padding: 24px 20px;
+        text-align: center;
+    }
+
+    .footer-logo {
+        justify-content: center;
+    }
+
+    .footer-derecha {
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .contacto {
+        padding: 24px 20px;
+    }
+
+    /* 16px evita que el celular haga zoom al escribir */
+    .contacto-input {
+        font-size: 16px;
+    }
 }

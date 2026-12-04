@@ -15,14 +15,22 @@
           <img src="assets/images/logo-icono.png" alt="logo EquilibrIA" class="logo-icono">
           <img src="assets/images/logo-texto.png" alt="EquilibrIA" class="logo-texto">
         </a>
+      <button type="button" class="menu-boton" id="menu-boton" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span class="menu-linea"></span>
+        <span class="menu-linea"></span>
+        <span class="menu-linea"></span>
+      </button>
       <nav id="nav" class="nav">
         <ul class="nav-lista">
           <li><a href="#inicio" class="nav-link nav-link-activo">Inicio</a></li>
-          <li><a href="#" class="nav-link">Servicios</a></li>
+          <li><a href="#servicios" class="nav-link">Servicios</a></li>
           <li><a href="#beneficios" class="nav-link">Beneficios</a></li>
           <li><a href="#historias" class="nav-link">Historias</a></li>
         </ul>
-        <button type="button" class="btn btn-primario btn-nav">Comenzar</button>
+        <div class="nav-botones">
+          <button type="button" class="btn btn-primario btn-nav btn-comenzar">Comenzar</button>
+          <button type="button" class="btn btn-secundario btn-nav btn-conoce">Conoce más</button>
+        </div>
       </nav>
       </div>
     </header>
@@ -37,8 +45,63 @@
         <img src="assets/images/logo-icono.png" alt="logo EquilibrIA" class="hero-logo">
       </div>
       <div class="hero-botones">
-        <button type="button" class="btn btn-primario">Comenzar ahora</button>
-        <button type="button" class="btn btn-secundario" id="btn-conoce">Conoce más</button>
+        <button type="button" class="btn btn-primario btn-comenzar">Comenzar ahora</button>
+        <button type="button" class="btn btn-secundario btn-conoce" id="btn-conoce">Conoce más</button>
+      </div>
+    </section>
+
+    <section class="servicios" id="servicios">
+      <p class="etiqueta">Servicios</p>
+      <h2 class="titulo-seccion">Todo lo que EquilibrIA hace por ti</h2>
+      <div class="servicios-grid">
+
+        <article class="servicio">
+          <div class="servicio-icono fondo-lila">
+            <img src="assets/images/icono-checkin.png" alt="icono check-in emocional" width="24" height="24">
+          </div>
+          <h3 class="tarjeta-titulo">Check-in emocional</h3>
+          <p class="tarjeta-desc">Registra cómo te sientes cada día en pocos segundos.</p>
+        </article>
+
+        <article class="servicio">
+          <div class="servicio-icono fondo-azul">
+            <img src="assets/images/icono-carga.png" alt="icono indicador de carga digital" width="24" height="24">
+          </div>
+          <h3 class="tarjeta-titulo">Indicador de carga digital</h3>
+          <p class="tarjeta-desc">Mira de un vistazo tu nivel de carga digital del día.</p>
+        </article>
+
+        <article class="servicio">
+          <div class="servicio-icono fondo-amarillo">
+            <img src="assets/images/icono-alertas.png" alt="icono alertas de sobrecarga" width="24" height="24">
+          </div>
+          <h3 class="tarjeta-titulo">Alertas de sobrecarga</h3>
+          <p class="tarjeta-desc">Recibe un aviso cuando tu carga digital llega a un nivel crítico.</p>
+        </article>
+
+        <article class="servicio">
+          <div class="servicio-icono fondo-verde">
+            <img src="assets/images/icono-pausas.png" alt="icono pausas y ejercicios guiados" width="24" height="24">
+          </div>
+          <h3 class="tarjeta-titulo">Pausas y ejercicios guiados</h3>
+          <p class="tarjeta-desc">Respiración, estiramientos y pausas activas paso a paso.</p>
+        </article>
+
+        <article class="servicio">
+          <div class="servicio-icono fondo-lila">
+            <img src="assets/images/icono-historial.png" alt="icono historial y reportes" width="24" height="24">
+          </div>
+          <h3 class="tarjeta-titulo">Historial y reportes</h3>
+          <p class="tarjeta-desc">Revisa tu calendario, gráficos y resumen semanal.</p>
+        </article>
+
+        <article class="servicio">
+          <div class="servicio-icono fondo-rosa">
+            <img src="assets/images/icono-recordatorios.png" alt="icono recordatorios y rutina" width="24" height="24">
+          </div>
+          <h3 class="tarjeta-titulo">Recordatorios y rutina</h3>
+          <p class="tarjeta-desc">Organiza tus horarios y recibe recordatorios a tu medida.</p>
+        </article>
       </div>
     </section>
 
@@ -158,6 +221,30 @@
         </div>
       </div>
     </footer>
+    <dialog class="contacto" id="contacto" aria-labelledby="contacto-titulo">
+      <button type="button" class="contacto-cerrar" id="contacto-cerrar" aria-label="Cerrar">×</button>
+      <h2 class="contacto-titulo" id="contacto-titulo">Contáctanos</h2>
+      <p class="contacto-desc">Déjanos tus datos y te responderemos a tu correo.</p>
+
+      <form class="contacto-form" id="contacto-form" novalidate>
+        <label for="contacto-nombre" class="contacto-label">Nombre</label>
+        <input type="text" id="contacto-nombre" name="nombre" class="contacto-input" autocomplete="name" placeholder="Ej. Laura Martínez" required>
+        <p class="contacto-error" id="error-nombre"></p>
+
+        <label for="contacto-correo" class="contacto-label">Correo electrónico</label>
+        <input type="email" id="contacto-correo" name="correo" class="contacto-input" autocomplete="email" placeholder="nombre@correo.com" required>
+        <p class="contacto-error" id="error-correo"></p>
+
+        <label for="contacto-mensaje" class="contacto-label">Mensaje</label>
+        <textarea id="contacto-mensaje" name="mensaje" class="contacto-input contacto-textarea" rows="4" placeholder="¿En qué podemos ayudarte?" required></textarea>
+        <p class="contacto-error" id="error-mensaje"></p>
+
+        <button type="submit" class="btn btn-primario contacto-enviar">Enviar</button>
+      </form>
+
+      <p class="contacto-exito" id="contacto-exito" hidden>¡Gracias! Recibimos tu mensaje y te escribiremos pronto.</p>
+    </dialog>
+
     <script src="assets/scripts/main.js"></script>
   </body>
 </html>
